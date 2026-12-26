@@ -1,0 +1,153 @@
+{
+  "schema_version": 1,
+  "repository": "jumpstartscaling/vanapp",
+  "repository_id": 1109319818,
+  "revision": "f378226cc0986bd68cabefcedce95201763119dd",
+  "scope": "Pinned repository source and inventory",
+  "owner": null,
+  "authority_state": "none",
+  "deployment_verified": false,
+  "atlas": [
+    {
+      "id": "op.1",
+      "kind": "operation",
+      "name": "Format commission amounts",
+      "evidence": [
+        "e.1.code",
+        "e.1.machine",
+        "e.1.human"
+      ]
+    },
+    {
+      "id": "asset",
+      "kind": "subsystem",
+      "name": "Assets and data",
+      "purpose": "The ledger classifies 1 paths under assets and data at this revision.",
+      "owner": "Pending review",
+      "entry": "coverage.json",
+      "callers": "Caller identity unverified",
+      "dependencies": "Git tree metadata only",
+      "outputs": "Path inventory",
+      "trace": [
+        "e.tree",
+        "e.commit",
+        "e.inventory"
+      ],
+      "path_count": 1
+    },
+    {
+      "id": "src",
+      "kind": "subsystem",
+      "name": "Implementation files",
+      "purpose": "The ledger classifies 2 paths under implementation files at this revision.",
+      "owner": "Pending review",
+      "entry": "coverage.json",
+      "callers": "Caller identity unverified",
+      "dependencies": "Git tree metadata only",
+      "outputs": "Path inventory",
+      "trace": [
+        "e.tree",
+        "e.commit",
+        "e.inventory"
+      ],
+      "path_count": 2
+    },
+    {
+      "id": "trace1",
+      "kind": "subsystem",
+      "name": "agent-dashboard.php",
+      "purpose": "The dashboard formats dollar amounts to two decimal places for earned and potential commissions.",
+      "owner": "Pending review",
+      "entry": "agent-dashboard.php",
+      "callers": "Caller identity unverified",
+      "dependencies": "Pinned source evidence",
+      "outputs": "See operation records",
+      "trace": [
+        "e.1.code",
+        "e.1.machine",
+        "e.1.human"
+      ],
+      "path_count": 1
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e.tree",
+      "kind": "offline_proof",
+      "url": "https://github.com/jumpstartscaling/vanapp/tree/f378226cc0986bd68cabefcedce95201763119dd",
+      "claim": "The checked tree contains 4 tracked paths."
+    },
+    {
+      "id": "e.commit",
+      "kind": "offline_proof",
+      "url": "https://github.com/jumpstartscaling/vanapp/commit/f378226cc0986bd68cabefcedce95201763119dd",
+      "claim": "The pinned commit names tree cdcd1f68233f0b5a865483458cfce2ffe5fdbb50."
+    },
+    {
+      "id": "e.inventory",
+      "kind": "offline_proof",
+      "url": "https://github.com/jumpstartscaling/vanapp/tree/f378226cc0986bd68cabefcedce95201763119dd",
+      "claim": "The coverage ledger groups all 4 tracked paths by subsystem at this revision."
+    },
+    {
+      "id": "e.1.code",
+      "kind": "source",
+      "repository": "jumpstartscaling/vanapp",
+      "revision": "f378226cc0986bd68cabefcedce95201763119dd",
+      "path": "agent-dashboard.php",
+      "start_line": 4,
+      "end_line": 4,
+      "anchor": "number_format($amount, 2)",
+      "url": "https://github.com/jumpstartscaling/vanapp/blob/f378226cc0986bd68cabefcedce95201763119dd/agent-dashboard.php#L4-L4"
+    },
+    {
+      "id": "e.1.machine",
+      "kind": "offline_proof",
+      "url": "https://github.com/jumpstartscaling/vanapp/blob/f378226cc0986bd68cabefcedce95201763119dd/agent-dashboard.php#L89",
+      "claim": "The earned and potential totals both call formatCurrency.",
+      "basis": "Pinned source or its documentation"
+    },
+    {
+      "id": "e.1.human",
+      "kind": "offline_proof",
+      "url": "https://github.com/jumpstartscaling/vanapp/blob/f378226cc0986bd68cabefcedce95201763119dd/agent-dashboard.php#L95",
+      "claim": "The dashboard formats dollar amounts to two decimal places for earned and potential commissions.",
+      "basis": "Pinned source or its documentation"
+    }
+  ],
+  "relations": [
+    {
+      "id": "link.1",
+      "from": "trace1",
+      "to": "op.1",
+      "predicate": "CONTAINS",
+      "claim": "Format commission amounts",
+      "scope": "jumpstartscaling/vanapp@f378226cc0986bd68cabefcedce95201763119dd",
+      "limitation": "Pinned source only. Runtime unverified.",
+      "evidence": [
+        "e.1.code",
+        "e.1.machine",
+        "e.1.human"
+      ],
+      "truth_class": "declared",
+      "authority_state": "none",
+      "harris_anchor_lane": "code-harris",
+      "source_revision": "f378226cc0986bd68cabefcedce95201763119dd"
+    }
+  ],
+  "findings": [],
+  "boundaries": [
+    {
+      "source": "trace1",
+      "target": "Owner runtime or consuming service",
+      "contract": "The earned and potential totals both call formatCurrency.",
+      "gap": "The source establishes a candidate operation. Its running consumer and revision have not been verified.",
+      "evidence": [
+        "e.1.code",
+        "e.1.machine",
+        "e.1.human"
+      ]
+    }
+  ],
+  "lineage": []
+}
