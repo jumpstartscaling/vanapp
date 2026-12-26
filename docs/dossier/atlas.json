@@ -149,5 +149,55 @@
       ]
     }
   ],
-  "lineage": []
+  "lineage": [],
+  "source_review": {
+    "repository_id": 1109319818,
+    "repository": "jumpstartscaling/vanapp",
+    "revision": "f378226cc0986bd68cabefcedce95201763119dd",
+    "tree": "cdcd1f68233f0b5a865483458cfce2ffe5fdbb50",
+    "source": "https://github.com/jumpstartscaling/vanapp/tree/f378226cc0986bd68cabefcedce95201763119dd",
+    "tracked_paths": 4,
+    "operations": [
+      {
+        "operation": "Format commission amounts",
+        "source": "https://github.com/jumpstartscaling/vanapp/blob/f378226cc0986bd68cabefcedce95201763119dd/agent-dashboard.php#L4-L4",
+        "folder": "https://github.com/jumpstartscaling/vanapp/tree/f378226cc0986bd68cabefcedce95201763119dd",
+        "line": 4
+      }
+    ],
+    "skills": [
+      "Repository identification",
+      "Git tree reconciliation",
+      "Dossier verification",
+      "Exact-line source review",
+      "Harris evidence tracing"
+    ],
+    "tools": [
+      "Git",
+      "GitHub",
+      "Python 3",
+      "nl",
+      "sed"
+    ],
+    "commands": [
+      {
+        "purpose": "Confirm the reviewed tree",
+        "command": "git rev-parse f378226cc0986bd68cabefcedce95201763119dd^{tree}"
+      },
+      {
+        "purpose": "Count tracked entries",
+        "command": "git ls-tree -r -z --name-only f378226cc0986bd68cabefcedce95201763119dd | python3 -c \"import sys; print(sys.stdin.buffer.read().count(bytes([0])))\""
+      },
+      {
+        "purpose": "Read format commission amounts",
+        "command": "git show f378226cc0986bd68cabefcedce95201763119dd:agent-dashboard.php | nl -ba | sed -n '2,6p'"
+      },
+      {
+        "purpose": "Check the dossier JSON",
+        "command": "python3 -m json.tool docs/dossier/atlas.json >/dev/null && python3 -m json.tool docs/dossier/coverage.json >/dev/null"
+      }
+    ],
+    "usage": "source review",
+    "deployment_verified": false
+  }
 }
